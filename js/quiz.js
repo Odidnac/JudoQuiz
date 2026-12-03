@@ -30,12 +30,12 @@ let nextOrderNumber = 1;
 //Funções de validação de user
 window.onload = async function ()
 {
-    const accessGranted = await validateAccess();
+    //const accessGranted = await validateAccess();
 
-    if(!accessGranted)
-    {
-        window.location.href = "index.html";
-    }
+    //if(!accessGranted)
+    //{
+    //    window.location.href = "index.html";
+    //}
 
     gameRunning = false;
     updateButtons();
@@ -50,45 +50,102 @@ function showWelcomeScreen()
         .innerHTML =
         `
         <div class="card bg-base-100 shadow-xl">
+
             <div class="card-body">
+
                 <h2 class="card-title text-2xl">
+
                     Bem-vindo
-                    ${localStorage.getItem("playerName")}
+
                 </h2>
+
                 <p>
+
                     Testa os teus conhecimentos sobre Judo.
+
                 </p>
+
                 <h3 class="font-bold mt-2">
+
                     Regras
+
                 </h3>
+
                 <ul class="list-disc ml-6 space-y-2">
+
                     <li>
-                        3 Shidos = Hansoku-Make
+                        Tens 3 Shidos.
                     </li>
+
+                    <li>
+                        Ao 3º Shido recebes Hansoku-Make.
+                    </li>
+
                     <li>
                         Perguntas simples:
-                        20 segundos
+                        20 segundos.
                     </li>
+
                     <li>
                         Perguntas múltiplas:
-                        60 segundos
+                        tempo adaptado ao número de respostas.
                     </li>
+
                     <li>
-                        Consoante o tempo demora a responder, respostas podem valer:
-                        Yuko, Wazari ou Ippon
+                        🏆 Ippon = 100 pontos
                     </li>
+
                     <li>
-                        Responder a todas as perguntas sem perder vidas:
-                        Medalha de Ouro Olímpica
+                        🥈 Wazari = 10 pontos
                     </li>
+
+                    <li>
+                        🥉 Yuko = 1 ponto
+                    </li>
+
+                    <li>
+                        0 Shidos = Ouro Olímpico (+2200)
+                    </li>
+
+                    <li>
+                        1 Shido = Ouro Mundial (+2000)
+                    </li>
+
+                    <li>
+                        2 Shidos = Grand Slam (+1000)
+                    </li>
+
                 </ul>
+
+                <div class="mt-4">
+
+                    <label class="font-bold">
+
+                        Nome do Jogador
+
+                    </label>
+
+                    <input
+                        id="txtPlayerName"
+                        class="input input-bordered w-full"
+                        maxlength="30"
+                        value="${
+                            localStorage.getItem('currentPlayerName')
+                            || ''
+                        }">
+
+                </div>
 
                 <button
                     class="btn btn-primary btn-lg w-full mt-5"
                     onclick="startQuiz()">
+
                     Iniciar Jogo
+
                 </button>
+
             </div>
+
         </div>
         `;
 }
@@ -190,6 +247,28 @@ function showConfirmDialog(
 
 async function startQuiz()
 {
+    const playerName =
+    document
+        .getElementById(
+            "txtPlayerName"
+        )
+        .value
+        .trim();
+
+    if(playerName === "")
+    {
+        alert(
+            "Introduza o nome do jogador."
+        );
+    
+        return;
+    }
+    
+    localStorage.setItem(
+        "currentPlayerName",
+        playerName
+    );
+        
     document
         .getElementById("gameContent")
         .innerHTML =
@@ -208,7 +287,7 @@ async function startQuiz()
                         class="font-bold text-lg"
                         id="playerName">
                 
-                        ${localStorage.getItem("playerName")}
+                        ${localStorage.getItem("currentPlayerName")}
                 
                     </div>
                 
@@ -966,7 +1045,7 @@ function showFinalScreen(
         )
         .value =
         localStorage.getItem(
-            "playerName"
+            "currentPlayerName"
         ) || "";
 
     document
