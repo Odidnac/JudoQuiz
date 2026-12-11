@@ -453,10 +453,7 @@ function answerWrong()
         return;
     }
 
-    showDecision(
-        "⚠️ SHIDO",
-        "images/Shido.png"
-    );
+    showShidoScreen();
 }
 
 function answerCorrect()
@@ -653,6 +650,176 @@ function answerText()
     {
         answerWrong();
     }
+}
+
+function showShidoScreen()
+{
+    const modal =
+        document.getElementById(
+            "decisionModal"
+        );
+
+    const titleElement =
+        document.getElementById(
+            "decisionTitle"
+        );
+
+    const imageElement =
+        document.getElementById(
+            "decisionImage"
+        );
+
+    titleElement.innerHTML =
+        "⚠️ SHIDO";
+
+    imageElement.src =
+        "images/Shido.png";
+
+    modal.showModal();
+
+    document
+        .getElementById(
+            "decisionButtons"
+        )
+        .innerHTML =
+        `
+        <button
+            class="btn btn-info"
+            onclick="showExplanation()">
+
+            Ver Resposta
+
+        </button>
+
+        <button
+            class="btn btn-primary"
+            onclick="continueAfterShido()">
+
+            Continuar
+
+        </button>
+        `;
+}
+
+function continueAfterShido()
+{
+    document
+        .getElementById(
+            "decisionModal"
+        )
+        .close();
+
+    loadNextQuestion();
+}
+
+function getRandomExplainers(
+    count
+)
+{
+    return
+        [...explainers]
+            .sort(
+                () =>
+                    Math.random() - 0.5
+            )
+            .slice(
+                0,
+                count
+            );
+}
+
+function showExplanation()
+{
+    const selected =
+        getRandomExplainers(
+            4
+        );
+
+    let html = "";
+
+    selected.forEach(
+        person =>
+        {
+            html +=
+            `
+            <div class="mb-5">
+
+                <h3
+                    class="
+                    font-bold
+                    text-lg">
+
+                    ${person.name}
+                    explica:
+
+                </h3>
+
+                <img
+                    src="${person.image}"
+                    class="
+                    rounded-lg
+                    w-32
+                    mx-auto
+                    mb-2">
+
+                <p>
+
+                    ${
+                        currentQuestion
+                            .explanation
+                    }
+
+                </p>
+
+            </div>
+            `;
+        }
+    );
+
+    html +=
+    `
+    <button
+        class="
+        btn
+        btn-primary
+        w-full"
+        onclick="
+            closeExplanation()">
+
+        Continuar
+
+    </button>
+    `;
+
+    document
+        .getElementById(
+            "explanationContent"
+        )
+        .innerHTML =
+        html;
+
+    document
+        .getElementById(
+            "decisionModal"
+        )
+        .close();
+
+    document
+        .getElementById(
+            "explanationModal"
+        )
+        .showModal();
+}
+
+function closeExplanation()
+{
+    document
+        .getElementById(
+            "explanationModal"
+        )
+        .close();
+
+    loadNextQuestion();
 }
 
 function showDecision(
@@ -1197,6 +1364,26 @@ function normalizeAnswer(text)
         .replace(/[\u0300-\u036f]/g, "");
 }
 
+const explainers =
+[
+    {
+        name: "Dadá",
+        image: "images/explainers/dada.jpg"
+    },
+    {
+        name: "Beatriz",
+        image: "images/explainers/beatriz.jpg"
+    },
+    {
+        name: "Casquinha",
+        image: "images/explainers/casquinha.jpg"
+    },
+    {
+        name: "Nelson Brás",
+        image: "images/explainers/nelson.jpg"
+    }
+];
+
 async function loadQuestionsFromSupabase()
 {
     const {
@@ -1237,6 +1424,9 @@ async function loadQuestionsFromSupabase()
 
                 image:
                     q.image_url,
+
+                explanation:
+                    q.explain,
 
                 options:
                     q.options,
