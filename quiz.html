@@ -10,6 +10,31 @@
         rel="stylesheet">
     <link rel="icon" href="data:,">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        @media (max-width: 767px) {
+            .explanation-layout {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 12px;
+            }
+    
+            .explanation-layout img {
+                width: 38%;
+                max-height: 45dvh;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+    
+            .explanation-layout p {
+                flex: 1;
+                min-width: 0;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+        }
+    </style>
 </head>
 
 <body class="bg-base-200 min-h-screen">
@@ -301,7 +326,7 @@
     </dialog>
     
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/quiz.js?v=1.31"></script>
+    <script src="js/quiz.js?v=1.32"></script>
 </body>
 
 </html>
