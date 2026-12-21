@@ -1368,7 +1368,7 @@ const explainers =
 [
     {
         name: "Dadá",
-        image: "images/explainers/dada.jpg"
+        image: "images/explainers/dada.png"
     },
     {
         name: "Beatriz",
@@ -1380,7 +1380,11 @@ const explainers =
     },
     {
         name: "Nelson Brás",
-        image: "images/explainers/nelson.jpg"
+        image: "images/explainers/nelson.png"
+    },
+    {
+        name: "The Boss",
+        image: "images/explainers/boss.png"
     }
 ];
 
