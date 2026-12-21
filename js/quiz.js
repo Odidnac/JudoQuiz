@@ -737,12 +737,12 @@ function showExplanation()
         person =>
         {
             html += `
-                <div class="flex flex-row md:flex-col items-center gap-3 mb-3">
+                <div class="explanation-layout md:flex md:flex-col md:items-center gap-3 mb-3">
             
                     <img
                         src="${person.image}"
-                        class="rounded-lg object-contain shrink-0"
-                        style="width: 38%; max-height: 45dvh;">
+                        class="rounded-lg object-contain md:w-full md:max-w-md md:mx-auto"
+                        style="max-height: 45dvh;">
             
                     <p class="text-sm md:text-base leading-relaxed flex-1">
                         ${currentQuestion.explanation || "Explicação ainda não disponível."}
