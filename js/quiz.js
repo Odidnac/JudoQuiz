@@ -736,28 +736,18 @@ function showExplanation()
     selected.forEach(
         person =>
         {
-            html +=
-            `
-            <div class="mb-5">
-
-                <img
-                    src="${person.image}"
-                    class="
-                    rounded-lg
-                    w-32
-                    mx-auto
-                    mb-2">
-
-                <p>
-
-                    ${
-                        currentQuestion
-                            .explanation
-                    }
-
-                </p>
-
-            </div>
+            html += `
+                <div class="mb-5 text-center">
+            
+                    <img
+                        src="${person.image}"
+                        class="rounded-lg w-full max-w-md mx-auto mb-5 object-contain">
+            
+                    <p class="text-left text-base leading-relaxed">
+                        ${currentQuestion.explanation || "Esta pergunta ainda não tem explicação disponível."}
+                    </p>
+            
+                </div>
             `;
         }
     );
