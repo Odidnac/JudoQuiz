@@ -740,16 +740,6 @@ function showExplanation()
             `
             <div class="mb-5">
 
-                <h3
-                    class="
-                    font-bold
-                    text-lg">
-
-                    ${person.name}
-                    explica:
-
-                </h3>
-
                 <img
                     src="${person.image}"
                     class="
