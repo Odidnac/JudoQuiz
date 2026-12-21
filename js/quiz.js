@@ -358,10 +358,6 @@ async function startQuiz()
         `;
 
     await loadQuestionsFromSupabase();
-
-    console.log(
-        questions
-    );
     
     updateScoreBoard();
     updateShidos();
@@ -1336,7 +1332,7 @@ const explainers =
     },
     {
         name: "Nelson Brás",
-        image: "images/explainers/nelson.png"
+        image: "images/explainers/images/explainers/file_000000005d0c81f4888e66cdee294eba.png"
     },
     {
         name: "The Boss",
@@ -1361,8 +1357,6 @@ async function loadQuestionsFromSupabase()
 
         return;
     }
-
-    console.log(data);
 
     questions =
         data.map(
