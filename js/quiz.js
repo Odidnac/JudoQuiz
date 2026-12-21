@@ -1332,7 +1332,7 @@ const explainers =
     },
     {
         name: "Nelson Brás",
-        image: "images/explainers/nelsonbras.png"
+        image: "images/explainers/bras.png"
     },
     {
         name: "The Boss",
