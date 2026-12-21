@@ -741,7 +741,8 @@ function showExplanation()
             
                     <img
                         src="${person.image}"
-                        class="rounded-lg w-full max-w-md mx-auto mb-5 object-contain">
+                        class="rounded-lg mx-auto mb-3 object-contain"
+                        style="max-height: 35dvh; max-width: 100%; width: auto;">
             
                     <p class="text-left text-base leading-relaxed">
                         ${currentQuestion.explanation || "Esta pergunta ainda não tem explicação disponível."}
