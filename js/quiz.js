@@ -74,11 +74,7 @@ function showWelcomeScreen()
                 <ul class="list-disc ml-6 space-y-2">
 
                     <li>
-                        Tens 3 Shidos.
-                    </li>
-
-                    <li>
-                        Ao 3º Shido recebes Hansoku-Make.
+                        Ao 3º Shido recebes Hansoku-Make e acaba o jogo.
                     </li>
 
                     <li>
@@ -92,27 +88,7 @@ function showWelcomeScreen()
                     </li>
 
                     <li>
-                        🏆 Ippon = 100 pontos
-                    </li>
-
-                    <li>
-                        🥈 Wazari = 10 pontos
-                    </li>
-
-                    <li>
-                        🥉 Yuko = 1 ponto
-                    </li>
-
-                    <li>
-                        0 Shidos = Ouro Olímpico (+2200)
-                    </li>
-
-                    <li>
-                        1 Shido = Ouro Mundial (+2000)
-                    </li>
-
-                    <li>
-                        2 Shidos = Grand Slam (+1000)
+                        🏆 Ippon = 100 pontos, 🥈 Wazari = 10 pontos, 🥉 Yuko = 1 ponto
                     </li>
 
                 </ul>
