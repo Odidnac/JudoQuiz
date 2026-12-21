@@ -684,19 +684,31 @@ function continueAfterShido()
     loadNextQuestion();
 }
 
+let explainerQueue = [];
+
 function getRandomExplainers(count)
 {
-    const shuffled = [...explainers];
+    const selected = [];
 
-    for(let i = shuffled.length - 1; i > 0; i--)
+    while(selected.length < count)
     {
-        const j = Math.floor(Math.random() * (i + 1));
+        if(explainerQueue.length === 0)
+        {
+            explainerQueue = [...explainers];
 
-        [shuffled[i], shuffled[j]] =
-            [shuffled[j], shuffled[i]];
+            for(let i = explainerQueue.length - 1; i > 0; i--)
+            {
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [explainerQueue[i], explainerQueue[j]] =
+                    [explainerQueue[j], explainerQueue[i]];
+            }
+        }
+
+        selected.push(explainerQueue.pop());
     }
 
-    return shuffled.slice(0, count);
+    return selected;
 }
 
 function showExplanation()
