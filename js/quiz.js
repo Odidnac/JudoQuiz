@@ -713,14 +713,13 @@ function showExplanation()
         person =>
         {
             html += `
-                <div class="explanation-layout md:flex md:flex-col md:items-center gap-3 mb-3">
+                <div class="explanation-layout mb-3">
             
                     <img
                         src="${person.image}"
-                        class="rounded-lg object-contain md:w-full md:max-w-md md:mx-auto"
-                        style="max-height: 45dvh;">
+                        class="rounded-lg">
             
-                    <p class="text-sm md:text-base leading-relaxed flex-1">
+                    <p>
                         ${currentQuestion.explanation || "Explicação ainda não disponível."}
                     </p>
             
