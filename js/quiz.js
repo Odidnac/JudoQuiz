@@ -712,28 +712,16 @@ function continueAfterShido()
     loadNextQuestion();
 }
 
-function getRandomExplainers(
-    count
-)
+function getRandomExplainers(count)
 {
-    return
-        [...explainers]
-            .sort(
-                () =>
-                    Math.random() - 0.5
-            )
-            .slice(
-                0,
-                count
-            );
+    return [...explainers]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, count);
 }
 
 function showExplanation()
 {
-    const selected =
-        getRandomExplainers(
-            4
-        );
+    const selected = getRandomExplainers(1);
 
     let html = "";
 
@@ -846,6 +834,10 @@ function showDecision(
 
     titleElement.innerHTML = "";
     imageElement.src = "";
+
+    document
+    .getElementById("decisionButtons")
+    .innerHTML = "";
 
     setTimeout(
         function()
